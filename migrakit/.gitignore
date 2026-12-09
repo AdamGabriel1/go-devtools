@@ -1,0 +1,10 @@
+bin/
+dist/
+*.test
+*.out
+coverage.out
+*.db
+bin/
+*.db-wal
+*.db-shm
+.env

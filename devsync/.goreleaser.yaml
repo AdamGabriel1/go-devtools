@@ -1,0 +1,113 @@
+# .goreleaser.yaml — devsync release configuration
+#
+# This config builds devsync for Linux, macOS, and Windows on amd64 and
+# arm64. Binaries are statically linked (CGO disabled) so they run on
+# any glibc-compatible Linux without extra dependencies.
+#
+# Run `goreleaser release --snapshot --clean` locally to test the
+# pipeline without uploading; CI runs `goreleaser release` on tag push.
+
+version: 2
+
+project_name: devsync
+
+before:
+  hooks:
+    - go mod tidy
+    - go mod verify
+
+builds:
+  - id: devsync
+    main: .
+    binary: devsync
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ignore:
+      # Windows on arm64 is technically supported by Go but rarely
+      # used in practice for dev tooling. Skip it to halve the build
+      # matrix.
+      - goos: windows
+        goarch: arm64
+    ldflags:
+      - -s -w
+      - -X github.com/AdamGabriel1/devsync/internal/version.Version={{.Version}}
+      - -X github.com/AdamGabriel1/devsync/internal/version.Commit={{.ShortCommit}}
+      - -X github.com/AdamGabriel1/devsync/internal/version.Date={{.Date}}
+
+archives:
+  - id: default
+    name_template: >-
+      {{ .ProjectName }}_{{ .Version }}_
+      {{- if eq .Os "darwin"}}macOS
+      {{- else if eq .Os "linux"}}Linux
+      {{- else if eq .Os "windows"}}Windows
+      {{- else}}{{ .Os }}{{end}}_
+      {{- if eq .Arch "amd64"}}x86_64
+      {{- else if eq .Arch "arm64"}}ARM64
+      {{- else}}{{ .Arch }}{{end}}
+    format_overrides:
+      - goos: windows
+        format: zip
+    files:
+      - README.md
+      - LICENSE
+      - docs/architecture.md
+
+checksum:
+  name_template: 'checksums.txt'
+
+snapshot:
+  version_template: "{{ .Tag }}-next"
+
+changelog:
+  sort: asc
+  use: github
+  filters:
+    exclude:
+      - '^docs:'
+      - '^test:'
+      - '^chore:'
+      - 'Merge pull request'
+      - 'Merge branch'
+  groups:
+    - title: 'New Features'
+      regexp: "^.*feat[(\\w)]*:+.*$"
+      order: 0
+    - title: 'Bug fixes'
+      regexp: "^.*fix[(\\w)]*:+.*$"
+      order: 1
+    - title: 'Other'
+      order: 999
+
+brews:
+  - name: devsync
+    repository:
+      owner: AdamGabriel1
+      name: homebrew-devsync
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    directory: Formula
+    homepage: https://github.com/AdamGabriel1/devsync
+    description: "Version and sync your dotfiles across machines, with profiles and encrypted backup."
+    license: MIT
+    test: |
+      system "#{bin}/devsync", "version"
+    install: |
+      bin.install "devsync"
+    dependencies:
+      - name: git
+        type: optional
+
+release:
+  github:
+    owner: AdamGabriel1
+    name: devsync
+  draft: true
+  prerelease: auto
+  name_template: "v{{.Version}}"

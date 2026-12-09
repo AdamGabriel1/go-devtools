@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=https://goreleaser.com/static/schema.json
+# envguard goreleaser config.
+# Builds for Linux/macOS/Windows (amd64/arm64). No network calls at runtime
+# (envguard is offline-only). The binary is self-contained (no shared libs).
+
+version: 2
+
+project_name: envguard
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: envguard
+    main: ./
+    binary: envguard
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ignore:
+      # windows/arm64 is supported by Go but rare for CI runners; keep it
+      # unless you have a real need to drop it.
+      - goos: windows
+        goarch: arm64
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w
+        -X github.com/AdamGabriel1/envguard/cmd.Version={{.Version}}
+        -X github.com/AdamGabriel1/envguard/cmd.Commit={{.Commit}}
+        -X github.com/AdamGabriel1/envguard/cmd.BuildDate={{.Date}}
+
+archives:
+  - id: default
+    name_template: >-
+      {{ .ProjectName }}_{{ .Version }}_
+      {{- if eq .Os "darwin"}}macOS
+      {{- else if eq .Os "windows"}}Windows
+      {{- else}}{{.Os}}{{end}}_
+      {{- if eq .Arch "amd64"}}x86_64
+      {{- else}}{{.Arch}}{{end}}
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+      - goos: linux
+        formats:
+          - tar.gz
+      - goos: darwin
+        formats:
+          - tar.gz
+    files:
+      - LICENSE*
+      - README.md
+      - docs/*
+      - CHANGELOG.md
+
+checksum:
+  name_template: "checksums.txt"
+
+snapshot:
+  version_template: "{{ .Tag }}-next"
+
+changelog:
+  use: gitlab
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"
+      - "Merge pull request"
+      - "Merge branch"
+
+brews:
+  - name: envguard
+    repository:
+      owner: AdamGabriel1
+      name: homebrew-envguard
+      branch: main
+    homepage: https://github.com/AdamGabriel1/envguard
+    description: "Encrypted .env manager with profiles — age-based, multi-recipient."
+    license: MIT
+    install: |
+      bin.install "envguard"
+    test: |
+      system "#{bin}/envguard", "version"
+    caveats: |
+      envguard encrypts .env files with age and never makes network calls.
+      Your private key lives at .envguard/keys/envguard.key (NEVER commit it).
+      See `envguard init --help` to get started.
+
+scoops:
+  - name: envguard
+    repository:
+      owner: AdamGabriel1
+      name: scoop-envguard
+      branch: main
+    homepage: https://github.com/AdamGabriel1/envguard
+    description: "Encrypted .env manager with profiles — age-based, multi-recipient."
+    license: MIT
+
+release:
+  github:
+    owner: AdamGabriel1
+    name: envguard
+  draft: false
+  prerelease: auto
+  name_template: "envguard {{.Version}}"

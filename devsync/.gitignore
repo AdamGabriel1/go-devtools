@@ -1,0 +1,14 @@
+# Build artifacts
+/bin/
+/dist/
+/coverage.out
+/coverage.html
+
+# Editor / OS noise
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# Local devsync home (when running the binary in place during dev)
+/.devsync/

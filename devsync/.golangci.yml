@@ -1,0 +1,61 @@
+# .golangci.yml — golangci-lint configuration for devsync
+#
+# The config enables a conservative set of linters that catch real
+# bugs without being noisy. Run `golangci-lint run` locally to lint.
+
+run:
+  timeout: 5m
+  go: '1.22'
+  tests: true
+
+linters:
+  disable-all: true
+  enable:
+    - errcheck       # catch unchecked errors
+    - govet          # go vet
+    - ineffassign    # detect ineffectual assignments
+    - staticcheck    # comprehensive static analysis
+    - unused         # find unused code
+    - gofmt          # formatting check
+    - goimports      # import ordering
+    - misspell       # catch typos in comments/strings
+    - revive         # configurable Go linter (replacement for golint)
+    - gocritic       # opinionated linter
+    - bodyclose       # ensure http.Response.Body is closed
+    - copyloopvar    # detect loop variable copies (Go 1.22+)
+    - errorlint      # detect errors.Is/As mistakes
+    - unconvert      # detect unnecessary type conversions
+    - unparam        # detect unused function parameters
+
+linters-settings:
+  goimports:
+    local-prefixes: github.com/AdamGabriel1/devsync
+  revive:
+    severity: warning
+    rules:
+      - name: exported
+        disabled: true  # devsync has many unexported types by design
+      - name: package-comments
+        disabled: true
+  gocritic:
+    enabled-tags:
+      - diagnostic
+      - style
+    disabled-checks:
+      - hugeParam  # struct-heavy code passes large params by design
+
+issues:
+  exclude-rules:
+    # Tests legitimately use magic numbers and os.Exit-style returns.
+    - path: _test\.go
+      linters:
+        - gocritic
+        - errcheck
+    # cmd package is intentionally thin; some commands return error
+    # values from cobra that we want to surface as-is.
+    - path: cmd/
+      linters:
+        - revive
+  max-issues-per-linter: 0
+  max-same-issues: 0
+  fix: false

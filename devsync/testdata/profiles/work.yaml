@@ -1,0 +1,25 @@
+# Example devsync profile manifest for a work context.
+#
+# Place this at ~/.devsync/profiles/work.yaml and run
+#   `devsync profile use work`
+# to activate it.
+
+files:
+  - source: bashrc
+    target: ~/.bashrc
+  - source: vimrc
+    target: ~/.vimrc
+  - source: gitconfig
+    target: ~/.gitconfig
+  - source: ssh_config
+    target: ~/.ssh/config
+    sensitive: true            # encrypted with age before push
+  - source: vscode/settings.json
+    target: ~/Library/Application Support/Code/User/settings.json
+
+hooks:
+  post_restore: post_restore.sh   # relative to ~/.devsync/profiles/
+
+hosts:
+  include: ["work-laptop", "work-desktop"]
+  exclude: ["personal-laptop"]
