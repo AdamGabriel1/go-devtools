@@ -1,0 +1,7 @@
+:root{--accent:#22409a;--on-accent:#fff;--link:light-dark(#22409a,#9db4ff)}
+.search{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:10px;margin-bottom:22px}
+.search input{font-size:20px;min-height:54px;padding:10px 16px}
+article{padding:14px 0;border-top:1px solid var(--line);max-width:90ch}article p{margin:6px 0 0;max-width:none}
+button.name{font-size:17px;font-weight:650}
+#side:empty{display:none}
+@media(max-width:640px){.search{grid-template-columns:1fr}}
