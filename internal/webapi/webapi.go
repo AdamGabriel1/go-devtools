@@ -32,6 +32,9 @@ type requestBody struct {
 func Handler(st *store.Store, cfg config.Config) http.Handler {
 	mux := http.NewServeMux()
 	mux.Handle("GET /", web.Handler())
+	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
+		web.JSON(w, http.StatusOK, map[string]string{"status": "ok"})
+	})
 
 	mux.HandleFunc("POST /api/send", func(w http.ResponseWriter, r *http.Request) {
 		req, ok := decode(w, r)
