@@ -34,6 +34,9 @@ func Handler(st *store.Store, def Defaults, extSet func(string) map[string]bool,
 	var writing sync.Mutex // uma indexação ou poda por vez
 	mux := http.NewServeMux()
 	mux.Handle("GET /", web.Handler())
+	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
+		web.JSON(w, http.StatusOK, map[string]string{"status": "ok"})
+	})
 
 	fail := func(w http.ResponseWriter, err error) { web.Error(w, http.StatusInternalServerError, err.Error()) }
 
