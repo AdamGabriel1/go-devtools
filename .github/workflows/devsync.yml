@@ -1,15 +1,16 @@
-name: CI
-
+name: devsync
 on:
   push:
     branches: [main]
-    tags: ['v*']
+    paths: ['devsync/**', '.github/workflows/devsync.yml']
   pull_request:
-    branches: [main]
+    paths: ['devsync/**', '.github/workflows/devsync.yml']
 
 permissions:
-  contents: write
-  packages: write
+  contents: read
+defaults:
+  run:
+    working-directory: devsync
 
 jobs:
   test:
@@ -23,8 +24,8 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: '1.22'
-          cache: true
+          go-version-file: devsync/go.mod
+          cache-dependency-path: devsync/go.sum
 
       - name: Install git (already present on ubuntu-latest, but make it explicit)
         run: |
@@ -65,8 +66,8 @@ jobs:
         with:
           name: coverage
           path: |
-            coverage.out
-            coverage.html
+            devsync/coverage.out
+            devsync/coverage.html
 
   lint:
     name: Lint (golangci-lint)
@@ -77,12 +78,13 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: '1.22'
-          cache: true
+          go-version-file: devsync/go.mod
+          cache-dependency-path: devsync/go.sum
 
       - name: golangci-lint
         uses: golangci/golangci-lint-action@v6
         with:
+          working-directory: devsync
           version: v1.61
           args: --timeout=5m
 
@@ -97,46 +99,23 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: '1.22'
-          cache: true
+          go-version-file: devsync/go.mod
+          cache-dependency-path: devsync/go.sum
 
       - name: Check goreleaser config
         uses: goreleaser/goreleaser-action@v6
         with:
+          workdir: devsync
           version: latest
           args: check
 
       - name: Build snapshot (no upload)
         uses: goreleaser/goreleaser-action@v6
         with:
+          workdir: devsync
           version: latest
           args: release --snapshot --clean
         env:
           # Snapshot doesn't push, so no real token needed; the env
           # var is required by goreleaser's plumbing though.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-  release:
-    name: Release (on tag)
-    runs-on: ubuntu-latest
-    needs: [test, lint, release-check]
-    if: startsWith(github.ref, 'refs/tags/v')
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Set up Go
-        uses: actions/setup-go@v5
-        with:
-          go-version: '1.22'
-          cache: true
-
-      - name: Run goreleaser
-        uses: goreleaser/goreleaser-action@v6
-        with:
-          version: latest
-          args: release --clean
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          HOMEBREW_TAP_GITHUB_TOKEN: ${{ secrets.HOMEBREW_TAP_GITHUB_TOKEN }}

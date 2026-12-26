@@ -1,14 +1,16 @@
-name: CI
-
+name: envguard
 on:
   push:
     branches: [main]
-    tags: ["v*"]
+    paths: ['envguard/**', '.github/workflows/envguard.yml']
   pull_request:
-    branches: [main]
+    paths: ['envguard/**', '.github/workflows/envguard.yml']
 
 permissions:
-  contents: write
+  contents: read
+defaults:
+  run:
+    working-directory: envguard
 
 jobs:
   test:
@@ -18,23 +20,21 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: "1.22"
-          cache: true
+          go-version-file: envguard/go.mod
+          cache-dependency-path: envguard/go.sum
       - name: Download deps
         run: go mod download
       - name: Run tests (race + coverage)
-        run: go test -race -coverprofile=coverage.out -covermode=atomic ./...
+        shell: bash
+        run: go test -race -coverprofile=coverage.out -covermode=atomic ./... | tee coverage.txt
       - name: Enforce coverage floor (80% on crypto/exec code)
         run: |
-          go tool cover -func=coverage.out > coverage.txt
-          # Crypto + exec code must be ≥ 80%.
           for pkg in internal/crypto internal/execenv internal/dotenv internal/audit internal/config internal/gitignore internal/confirm; do
-            cov=$(grep "^github.com/AdamGabriel1/envguard/$pkg" coverage.txt | tail -1 | awk '{print $NF}' | tr -d '%')
-            if [ -z "$cov" ]; then continue; fi
-            if awk "BEGIN {exit !($cov >= 80)}"; then
+            cov=$(awk -v p="/envguard/$pkg" '$1=="ok" && substr($2,length($2)-length(p)+1)==p' coverage.txt | grep -o '[0-9.]*%' | tr -d '%')
+            if awk "BEGIN {exit !(${cov:-0} >= 80)}"; then
               echo "OK: $pkg coverage $cov%"
             else
-              echo "FAIL: $pkg coverage $cov% < 80%"
+              echo "FAIL: $pkg coverage ${cov:-none}% < 80%"
               exit 1
             fi
           done
@@ -42,7 +42,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: coverage
-          path: coverage.out
+          path: envguard/coverage.out
 
   lint:
     name: Lint (golangci-lint)
@@ -51,10 +51,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: "1.22"
-          cache: true
+          go-version-file: envguard/go.mod
+          cache-dependency-path: envguard/go.sum
       - uses: golangci/golangci-lint-action@v6
         with:
+          working-directory: envguard
           version: v1.64
           args: --timeout 5m
 
@@ -67,10 +68,11 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-go@v5
         with:
-          go-version: "1.22"
+          go-version-file: envguard/go.mod
       - name: Install goreleaser
         uses: goreleaser/goreleaser-action@v6
         with:
+          workdir: envguard
           install-only: true
           version: latest
       - name: Check goreleaser config
@@ -84,8 +86,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: "1.22"
-          cache: true
+          go-version-file: envguard/go.mod
+          cache-dependency-path: envguard/go.sum
       - name: Build all platforms
         run: make cross-build
       - name: Verify binaries
@@ -94,22 +96,3 @@ jobs:
           for f in dist/envguard-linux-amd64 dist/envguard-darwin-amd64 dist/envguard-windows-amd64.exe; do
             file "$f"
           done
-
-  release:
-    name: Release
-    runs-on: ubuntu-latest
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: [test, lint, goreleaser-check, cross-build]
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-go@v5
-        with:
-          go-version: "1.22"
-      - uses: goreleaser/goreleaser-action@v6
-        with:
-          version: latest
-          args: release --clean
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
