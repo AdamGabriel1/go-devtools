@@ -56,7 +56,8 @@ jobs:
       - uses: golangci/golangci-lint-action@v6
         with:
           working-directory: envguard
-          version: v1.64
+          version: v1.64.8
+          install-mode: goinstall
           args: --timeout 5m
 
   goreleaser-check:
@@ -74,7 +75,7 @@ jobs:
         with:
           workdir: envguard
           install-only: true
-          version: latest
+          version: v2.5.1
       - name: Check goreleaser config
         run: goreleaser check
 

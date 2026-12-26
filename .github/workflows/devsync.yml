@@ -106,14 +106,14 @@ jobs:
         uses: goreleaser/goreleaser-action@v6
         with:
           workdir: devsync
-          version: latest
+          version: v2.5.1
           args: check
 
       - name: Build snapshot (no upload)
         uses: goreleaser/goreleaser-action@v6
         with:
           workdir: devsync
-          version: latest
+          version: v2.5.1
           args: release --snapshot --clean
         env:
           # Snapshot doesn't push, so no real token needed; the env
