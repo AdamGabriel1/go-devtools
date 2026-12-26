@@ -75,7 +75,7 @@ jobs:
         with:
           workdir: envguard
           install-only: true
-          version: v2.5.1
+          version: v2.9.0
       - name: Check goreleaser config
         run: goreleaser check
 
