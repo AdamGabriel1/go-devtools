@@ -5,9 +5,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/AdamGabriel1/devsync/internal/config"
-	"github.com/AdamGabriel1/devsync/internal/crypto"
-	"github.com/AdamGabriel1/devsync/internal/profile"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/config"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/crypto"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/profile"
 )
 
 var initRemoteURL string

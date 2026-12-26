@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/AdamGabriel1/devsync/internal/profile"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/profile"
 )
 
 // writeYAML is a tiny helper used by tests in this package to create

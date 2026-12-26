@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"gosearch-fts/internal/pipeline"
-	"gosearch-fts/internal/store"
-	"gosearch-fts/internal/walker"
+	"github.com/AdamGabriel1/go-devtools/gosearch-fts/internal/pipeline"
+	"github.com/AdamGabriel1/go-devtools/gosearch-fts/internal/store"
+	"github.com/AdamGabriel1/go-devtools/gosearch-fts/internal/walker"
 )
 
 const usage = `uso: gosearch <comando> [argumentos] [opções]

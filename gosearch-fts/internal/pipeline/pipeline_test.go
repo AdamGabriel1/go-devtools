@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"gosearch-fts/internal/store"
-	"gosearch-fts/internal/walker"
+	"github.com/AdamGabriel1/go-devtools/gosearch-fts/internal/store"
+	"github.com/AdamGabriel1/go-devtools/gosearch-fts/internal/walker"
 )
 
 func newStore(t *testing.T) *store.Store {

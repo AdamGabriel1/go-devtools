@@ -5,8 +5,7 @@ CLI em Go que escaneia uma pasta de projetos e mostra o estado de cada repositó
 ## Instalação
 
 ```sh
-git clone https://github.com/AdamGabriel1/go-devtools && cd go-devtools/gerenciador-projetos-locais
-go install .
+go install github.com/AdamGabriel1/go-devtools/gerenciador-projetos-locais@latest
 # ou, a partir do código:
 make build    # gera ./gpl
 ```

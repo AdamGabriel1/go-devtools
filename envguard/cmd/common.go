@@ -23,9 +23,9 @@ import (
 	"github.com/spf13/cobra"
 	"golang.org/x/term"
 
-	"github.com/AdamGabriel1/envguard/internal/audit"
-	"github.com/AdamGabriel1/envguard/internal/config"
-	"github.com/AdamGabriel1/envguard/internal/crypto"
+	"github.com/AdamGabriel1/go-devtools/envguard/internal/audit"
+	"github.com/AdamGabriel1/go-devtools/envguard/internal/config"
+	"github.com/AdamGabriel1/go-devtools/envguard/internal/crypto"
 )
 
 // Exit codes (kept as constants so tests can assert).

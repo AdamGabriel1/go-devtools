@@ -8,8 +8,8 @@ import (
 	"io"
 	"time"
 
-	"gosearch-fts/internal/pipeline"
-	"gosearch-fts/internal/watcher"
+	"github.com/AdamGabriel1/go-devtools/gosearch-fts/internal/pipeline"
+	"github.com/AdamGabriel1/go-devtools/gosearch-fts/internal/watcher"
 )
 
 func runWatch(ctx context.Context, args []string, out io.Writer) error {

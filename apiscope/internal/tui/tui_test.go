@@ -7,9 +7,9 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"apiscope/internal/config"
-	"apiscope/internal/httpc"
-	"apiscope/internal/store"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/config"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/httpc"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/store"
 )
 
 func newTestModel(t *testing.T) Model {

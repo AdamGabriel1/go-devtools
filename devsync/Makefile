@@ -15,7 +15,7 @@
 BINARY   := devsync
 BIN_DIR  := bin
 BIN_PATH := $(BIN_DIR)/$(BINARY)
-PKG      := github.com/AdamGabriel1/devsync
+PKG      := github.com/AdamGabriel1/go-devtools/devsync
 VERSION  := $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
 COMMIT   := $(shell git rev-parse --short HEAD 2>/dev/null || echo none)
 DATE     := $(shell date -u +%Y-%m-%dT%H:%M:%SZ)

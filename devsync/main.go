@@ -8,7 +8,7 @@ package main
 import (
 	"os"
 
-	"github.com/AdamGabriel1/devsync/cmd"
+	"github.com/AdamGabriel1/go-devtools/devsync/cmd"
 )
 
 func main() {

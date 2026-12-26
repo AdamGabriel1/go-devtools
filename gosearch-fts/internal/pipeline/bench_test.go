@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"gosearch-fts/internal/store"
-	"gosearch-fts/internal/walker"
+	"github.com/AdamGabriel1/go-devtools/gosearch-fts/internal/store"
+	"github.com/AdamGabriel1/go-devtools/gosearch-fts/internal/walker"
 )
 
 const benchFiles = 5000

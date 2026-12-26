@@ -7,8 +7,7 @@ Segurança por padrão: nada é alterado sem `apply`, arquivos reais nunca são 
 ## Instalação
 
 ```sh
-git clone https://github.com/AdamGabriel1/go-devtools && cd go-devtools/dotlink
-go install ./cmd/dotlink
+go install github.com/AdamGabriel1/go-devtools/dotlink/cmd/dotlink@latest
 # ou, a partir do código:
 make build    # gera ./dotlink
 ```

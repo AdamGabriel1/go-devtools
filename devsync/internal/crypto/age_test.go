@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/AdamGabriel1/devsync/internal/crypto"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/crypto"
 )
 
 func TestGenerateKeyProducesValidPair(t *testing.T) {

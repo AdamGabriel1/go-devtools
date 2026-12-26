@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"apiscope/internal/config"
-	"apiscope/internal/store"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/config"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/store"
 )
 
 func TestSendHistoryExportAndCollections(t *testing.T) {

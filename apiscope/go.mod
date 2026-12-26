@@ -1,4 +1,4 @@
-module apiscope
+module github.com/AdamGabriel1/go-devtools/apiscope
 
 go 1.26.0
 

@@ -18,14 +18,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/AdamGabriel1/devsync/internal/config"
-	"github.com/AdamGabriel1/devsync/internal/crypto"
-	"github.com/AdamGabriel1/devsync/internal/diff"
-	"github.com/AdamGabriel1/devsync/internal/profile"
-	"github.com/AdamGabriel1/devsync/internal/remote"
-	"github.com/AdamGabriel1/devsync/internal/state"
-	"github.com/AdamGabriel1/devsync/internal/store"
-	"github.com/AdamGabriel1/devsync/internal/ui"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/config"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/crypto"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/diff"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/profile"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/remote"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/state"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/store"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/ui"
 )
 
 // App is the application context shared by all commands.

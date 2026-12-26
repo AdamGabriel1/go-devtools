@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.uber.org/zap/zapcore"
 
-	"github.com/AdamGabriel1/devsync/internal/log"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/log"
 )
 
 func TestNewCreatesLogFile(t *testing.T) {

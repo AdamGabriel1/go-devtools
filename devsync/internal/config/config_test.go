@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/AdamGabriel1/devsync/internal/config"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/config"
 )
 
 func TestEnsureInitCreatesExpectedLayout(t *testing.T) {

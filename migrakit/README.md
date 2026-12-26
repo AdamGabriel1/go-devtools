@@ -7,8 +7,7 @@ Driver: `modernc.org/sqlite`, implementação em Go puro, sem CGO.
 ## Instalação
 
 ```sh
-git clone https://github.com/AdamGabriel1/go-devtools && cd go-devtools/migrakit
-go install ./cmd/migrakit
+go install github.com/AdamGabriel1/go-devtools/migrakit/cmd/migrakit@latest
 # ou, a partir do código:
 make build    # gera ./migrakit
 ```

@@ -1,4 +1,4 @@
-module gosearch-fts
+module github.com/AdamGabriel1/go-devtools/gosearch-fts
 
 go 1.22
 

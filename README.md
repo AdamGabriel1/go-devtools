@@ -15,7 +15,7 @@ Ferramentas de linha de comando em Go para o dia a dia de desenvolvimento. Cada 
 | [`logscope`](./logscope) | Leitor de logs com filtro por nível e regex e modo `tail -f` | `make build`<br>`./logscope app.log` |
 | [`migrakit`](./migrakit) | Migrações de banco SQLite com checksum e transações | `make build` |
 
-O README de cada pasta traz os detalhes de instalação, uso e testes.
+O README de cada pasta traz os detalhes de instalação, uso e testes. Com Go instalado, também dá para instalar um projeto direto: `go install github.com/AdamGabriel1/go-devtools/<pasta>@latest` (em alguns, o programa fica em `<pasta>/cmd/<nome>`).
 
 ## Baixar só um projeto
 

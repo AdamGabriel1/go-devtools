@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"apiscope/internal/config"
-	"apiscope/internal/httpc"
-	"apiscope/internal/store"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/config"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/httpc"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/store"
 )
 
 // Execute roda a requisição e grava o histórico, devolvendo o id gerado. urlTpl,

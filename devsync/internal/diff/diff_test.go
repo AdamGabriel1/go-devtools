@@ -7,7 +7,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/AdamGabriel1/devsync/internal/diff"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/diff"
 )
 
 func TestRenderIdenticalReturnsEmpty(t *testing.T) {

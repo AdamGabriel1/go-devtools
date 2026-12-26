@@ -1,4 +1,4 @@
-module migrakit
+module github.com/AdamGabriel1/go-devtools/migrakit
 
 go 1.26.0
 

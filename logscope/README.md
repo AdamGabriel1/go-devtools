@@ -5,8 +5,7 @@ Leitor de logs para o terminal. Filtra por nível e expressão regular, mostra c
 ## Instalação
 
 ```sh
-git clone https://github.com/AdamGabriel1/go-devtools && cd go-devtools/logscope
-go install .
+go install github.com/AdamGabriel1/go-devtools/logscope@latest
 # ou, a partir do código:
 make build    # gera ./logscope
 ```

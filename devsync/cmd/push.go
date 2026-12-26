@@ -6,7 +6,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/AdamGabriel1/devsync/internal/profile"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/profile"
 )
 
 var pushFile string

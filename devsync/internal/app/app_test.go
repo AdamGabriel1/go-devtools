@@ -13,12 +13,12 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.uber.org/zap/zapcore"
 
-	"github.com/AdamGabriel1/devsync/internal/app"
-	"github.com/AdamGabriel1/devsync/internal/config"
-	"github.com/AdamGabriel1/devsync/internal/crypto"
-	"github.com/AdamGabriel1/devsync/internal/log"
-	"github.com/AdamGabriel1/devsync/internal/profile"
-	"github.com/AdamGabriel1/devsync/internal/ui"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/app"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/config"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/crypto"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/log"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/profile"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/ui"
 )
 
 // configureGitUser sets the env vars git needs to commit without a

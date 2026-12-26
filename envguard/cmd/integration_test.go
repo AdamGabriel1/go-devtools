@@ -15,10 +15,10 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/AdamGabriel1/envguard/internal/audit"
-	"github.com/AdamGabriel1/envguard/internal/config"
-	"github.com/AdamGabriel1/envguard/internal/crypto"
-	"github.com/AdamGabriel1/envguard/internal/gitignore"
+	"github.com/AdamGabriel1/go-devtools/envguard/internal/audit"
+	"github.com/AdamGabriel1/go-devtools/envguard/internal/config"
+	"github.com/AdamGabriel1/go-devtools/envguard/internal/crypto"
+	"github.com/AdamGabriel1/go-devtools/envguard/internal/gitignore"
 )
 
 // helper: build the envguard binary once per test run, cached.

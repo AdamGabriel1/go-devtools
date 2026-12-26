@@ -7,9 +7,9 @@
 VERSION ?= dev
 COMMIT   ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo "unknown")
 DATE     ?= $(shell date -u +%Y-%m-%dT%H:%M:%SZ)
-LDFLAGS  := -X github.com/AdamGabriel1/envguard/cmd.Version=$(VERSION) \
-            -X github.com/AdamGabriel1/envguard/cmd.Commit=$(COMMIT) \
-            -X github.com/AdamGabriel1/envguard/cmd.BuildDate=$(DATE)
+LDFLAGS  := -X github.com/AdamGabriel1/go-devtools/envguard/cmd.Version=$(VERSION) \
+            -X github.com/AdamGabriel1/go-devtools/envguard/cmd.Commit=$(COMMIT) \
+            -X github.com/AdamGabriel1/go-devtools/envguard/cmd.BuildDate=$(DATE)
 BINARY   := envguard
 GOFLAGS  := -trimpath -ldflags "$(LDFLAGS)"
 

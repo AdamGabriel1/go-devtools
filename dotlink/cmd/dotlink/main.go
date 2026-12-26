@@ -14,7 +14,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"dotlink"
+	"github.com/AdamGabriel1/go-devtools/dotlink"
 )
 
 const versao = "1.0.0"

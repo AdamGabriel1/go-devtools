@@ -16,7 +16,7 @@ import (
 	"os"
 	"strings"
 
-	"migrakit/migrakit"
+	"github.com/AdamGabriel1/go-devtools/migrakit/migrakit"
 )
 
 const versao = "1.0.0"

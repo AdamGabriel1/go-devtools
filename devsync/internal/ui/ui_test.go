@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/AdamGabriel1/devsync/internal/ui"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/ui"
 )
 
 // teaKeyMsg constructs a synthetic bubbletea KeyMsg from a key name

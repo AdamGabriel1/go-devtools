@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/AdamGabriel1/devsync/internal/remote"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/remote"
 )
 
 // skipIfNoGit skips the test if git is not installed. devsync hard-

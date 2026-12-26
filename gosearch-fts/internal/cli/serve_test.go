@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"gosearch-fts/internal/webapi"
+	"github.com/AdamGabriel1/go-devtools/gosearch-fts/internal/webapi"
 )
 
 func TestWebAPI(t *testing.T) {

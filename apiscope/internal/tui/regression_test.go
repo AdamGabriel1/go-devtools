@@ -12,8 +12,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"apiscope/internal/config"
-	"apiscope/internal/store"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/config"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/store"
 )
 
 // runDispatch executa o comando do dispatch (um tea.Batch) e devolve a resposta.

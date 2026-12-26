@@ -8,9 +8,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/AdamGabriel1/devsync/internal/crypto"
-	"github.com/AdamGabriel1/devsync/internal/state"
-	"github.com/AdamGabriel1/devsync/internal/store"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/crypto"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/state"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/store"
 )
 
 func TestStorePathSensitiveSuffix(t *testing.T) {

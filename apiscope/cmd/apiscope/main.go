@@ -25,14 +25,14 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"apiscope/internal/config"
-	"apiscope/internal/diff"
-	"apiscope/internal/export"
-	"apiscope/internal/store"
-	"apiscope/internal/tui"
-	"apiscope/internal/vault"
-	"apiscope/internal/web"
-	"apiscope/internal/webapi"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/config"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/diff"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/export"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/store"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/tui"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/vault"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/web"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/webapi"
 )
 
 const version = "1.0.0"

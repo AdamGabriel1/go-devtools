@@ -31,8 +31,7 @@ repository, backups, or CI logs.
 ### `go install`
 
 ```bash
-git clone https://github.com/AdamGabriel1/go-devtools && cd go-devtools/envguard
-go install ./cmd/envguard
+go install github.com/AdamGabriel1/go-devtools/envguard/cmd/envguard@latest
 ```
 
 ### From source (any platform)

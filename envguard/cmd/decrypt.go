@@ -8,11 +8,11 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/AdamGabriel1/envguard/internal/audit"
-	"github.com/AdamGabriel1/envguard/internal/config"
-	"github.com/AdamGabriel1/envguard/internal/confirm"
-	"github.com/AdamGabriel1/envguard/internal/crypto"
-	"github.com/AdamGabriel1/envguard/internal/dotenv"
+	"github.com/AdamGabriel1/go-devtools/envguard/internal/audit"
+	"github.com/AdamGabriel1/go-devtools/envguard/internal/config"
+	"github.com/AdamGabriel1/go-devtools/envguard/internal/confirm"
+	"github.com/AdamGabriel1/go-devtools/envguard/internal/crypto"
+	"github.com/AdamGabriel1/go-devtools/envguard/internal/dotenv"
 )
 
 // newDecryptCmd implements `envguard decrypt <file.env.enc> [--env] [--out] [--stdout]`.

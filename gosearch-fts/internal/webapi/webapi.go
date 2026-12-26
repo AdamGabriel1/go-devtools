@@ -9,10 +9,10 @@ import (
 	"strings"
 	"sync"
 
-	"gosearch-fts/internal/pipeline"
-	"gosearch-fts/internal/store"
-	"gosearch-fts/internal/walker"
-	"gosearch-fts/internal/web"
+	"github.com/AdamGabriel1/go-devtools/gosearch-fts/internal/pipeline"
+	"github.com/AdamGabriel1/go-devtools/gosearch-fts/internal/store"
+	"github.com/AdamGabriel1/go-devtools/gosearch-fts/internal/walker"
+	"github.com/AdamGabriel1/go-devtools/gosearch-fts/internal/web"
 )
 
 // Defaults são os valores iniciais do formulário de indexação.

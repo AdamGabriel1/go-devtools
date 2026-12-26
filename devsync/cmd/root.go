@@ -14,11 +14,11 @@ import (
 	"github.com/spf13/cobra"
 	"go.uber.org/zap/zapcore"
 
-	"github.com/AdamGabriel1/devsync/internal/app"
-	"github.com/AdamGabriel1/devsync/internal/config"
-	"github.com/AdamGabriel1/devsync/internal/log"
-	"github.com/AdamGabriel1/devsync/internal/ui"
-	"github.com/AdamGabriel1/devsync/internal/version"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/app"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/config"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/log"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/ui"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/version"
 )
 
 // Global flags. They are populated by Cobra's PersistentFlags parser

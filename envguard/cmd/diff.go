@@ -9,10 +9,10 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/AdamGabriel1/envguard/internal/confirm"
-	"github.com/AdamGabriel1/envguard/internal/crypto"
-	"github.com/AdamGabriel1/envguard/internal/dotenv"
-	"github.com/AdamGabriel1/envguard/internal/execenv"
+	"github.com/AdamGabriel1/go-devtools/envguard/internal/confirm"
+	"github.com/AdamGabriel1/go-devtools/envguard/internal/crypto"
+	"github.com/AdamGabriel1/go-devtools/envguard/internal/dotenv"
+	"github.com/AdamGabriel1/go-devtools/envguard/internal/execenv"
 )
 
 // newDiffCmd implements `envguard diff <a> <b> [--show-values]`.

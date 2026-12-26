@@ -10,13 +10,13 @@ import (
 	"strconv"
 	"strings"
 
-	"apiscope/internal/config"
-	"apiscope/internal/diff"
-	"apiscope/internal/export"
-	"apiscope/internal/httpc"
-	"apiscope/internal/runner"
-	"apiscope/internal/store"
-	"apiscope/internal/web"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/config"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/diff"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/export"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/httpc"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/runner"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/store"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/web"
 )
 
 type requestBody struct {

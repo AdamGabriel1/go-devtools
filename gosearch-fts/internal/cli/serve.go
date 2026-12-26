@@ -7,8 +7,8 @@ import (
 	"io"
 	"net"
 
-	"gosearch-fts/internal/web"
-	"gosearch-fts/internal/webapi"
+	"github.com/AdamGabriel1/go-devtools/gosearch-fts/internal/web"
+	"github.com/AdamGabriel1/go-devtools/gosearch-fts/internal/webapi"
 )
 
 func runServe(ctx context.Context, args []string, out io.Writer) error {

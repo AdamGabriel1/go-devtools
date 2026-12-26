@@ -6,7 +6,7 @@ import (
 	"os"
 	"os/signal"
 
-	"gosearch-fts/internal/cli"
+	"github.com/AdamGabriel1/go-devtools/gosearch-fts/internal/cli"
 )
 
 func main() {

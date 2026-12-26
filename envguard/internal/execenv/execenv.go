@@ -24,7 +24,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/AdamGabriel1/envguard/internal/dotenv"
+	"github.com/AdamGabriel1/go-devtools/envguard/internal/dotenv"
 )
 
 // ErrCollision is returned by Build when --strict is set and the .enc file

@@ -22,7 +22,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/AdamGabriel1/devsync/internal/crypto"
+	"github.com/AdamGabriel1/go-devtools/devsync/internal/crypto"
 )
 
 // SensitiveSuffix is appended to a manifest source path to form the

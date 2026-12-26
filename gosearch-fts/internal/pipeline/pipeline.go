@@ -14,8 +14,8 @@ import (
 
 	"golang.org/x/sync/errgroup"
 
-	"gosearch-fts/internal/store"
-	"gosearch-fts/internal/walker"
+	"github.com/AdamGabriel1/go-devtools/gosearch-fts/internal/store"
+	"github.com/AdamGabriel1/go-devtools/gosearch-fts/internal/walker"
 )
 
 // Config define a execução de uma indexação.

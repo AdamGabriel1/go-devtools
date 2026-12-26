@@ -17,8 +17,7 @@
 ### `go install`
 
 ```bash
-git clone https://github.com/AdamGabriel1/go-devtools && cd go-devtools/devsync
-go install .
+go install github.com/AdamGabriel1/go-devtools/devsync@latest
 ```
 
 The binary lands in `$GOBIN` (or `$GOPATH/bin`). Make sure that's on your `$PATH`.

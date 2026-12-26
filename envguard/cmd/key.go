@@ -8,8 +8,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/AdamGabriel1/envguard/internal/audit"
-	"github.com/AdamGabriel1/envguard/internal/crypto"
+	"github.com/AdamGabriel1/go-devtools/envguard/internal/audit"
+	"github.com/AdamGabriel1/go-devtools/envguard/internal/crypto"
 )
 
 // newKeyCmd builds the `envguard key` parent with `add` and `list` subcommands.

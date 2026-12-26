@@ -7,7 +7,7 @@ import (
 	"os"
 	"time"
 
-	"gosearch-fts/internal/store"
+	"github.com/AdamGabriel1/go-devtools/gosearch-fts/internal/store"
 )
 
 // UpdatePaths reindexa caminhos específicos, como os reportados pelo watcher.

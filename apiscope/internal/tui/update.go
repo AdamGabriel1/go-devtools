@@ -11,10 +11,10 @@ import (
 	"github.com/charmbracelet/bubbles/textinput"
 	tea "github.com/charmbracelet/bubbletea"
 
-	"apiscope/internal/config"
-	"apiscope/internal/httpc"
-	"apiscope/internal/runner"
-	"apiscope/internal/store"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/config"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/httpc"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/runner"
+	"github.com/AdamGabriel1/go-devtools/apiscope/internal/store"
 )
 
 // requestDoneMsg chega quando a requisição HTTP termina (com sucesso ou erro).

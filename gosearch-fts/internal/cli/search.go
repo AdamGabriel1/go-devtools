@@ -10,7 +10,7 @@ import (
 	"sort"
 	"strings"
 
-	"gosearch-fts/internal/store"
+	"github.com/AdamGabriel1/go-devtools/gosearch-fts/internal/store"
 )
 
 func runSearch(ctx context.Context, args []string, out io.Writer) error {

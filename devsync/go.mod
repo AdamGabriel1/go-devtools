@@ -1,4 +1,4 @@
-module github.com/AdamGabriel1/devsync
+module github.com/AdamGabriel1/go-devtools/devsync
 
 go 1.22
 

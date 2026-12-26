@@ -6,7 +6,7 @@ package main
 import (
 	"os"
 
-	"github.com/AdamGabriel1/envguard/cmd"
+	"github.com/AdamGabriel1/go-devtools/envguard/cmd"
 )
 
 func main() {

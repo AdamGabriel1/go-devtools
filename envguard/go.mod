@@ -1,4 +1,4 @@
-module github.com/AdamGabriel1/envguard
+module github.com/AdamGabriel1/go-devtools/envguard
 
 go 1.26.0
 

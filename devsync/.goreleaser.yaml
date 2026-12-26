@@ -37,9 +37,9 @@ builds:
         goarch: arm64
     ldflags:
       - -s -w
-      - -X github.com/AdamGabriel1/devsync/internal/version.Version={{.Version}}
-      - -X github.com/AdamGabriel1/devsync/internal/version.Commit={{.ShortCommit}}
-      - -X github.com/AdamGabriel1/devsync/internal/version.Date={{.Date}}
+      - -X github.com/AdamGabriel1/go-devtools/devsync/internal/version.Version={{.Version}}
+      - -X github.com/AdamGabriel1/go-devtools/devsync/internal/version.Commit={{.ShortCommit}}
+      - -X github.com/AdamGabriel1/go-devtools/devsync/internal/version.Date={{.Date}}
 
 archives:
   - id: default
