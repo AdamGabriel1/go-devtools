@@ -1,0 +1,25 @@
+name: gosearch-fts
+on:
+  push:
+    branches: [main]
+    paths: ['gosearch-fts/**', '.github/workflows/gosearch-fts.yml']
+  pull_request:
+    paths: ['gosearch-fts/**', '.github/workflows/gosearch-fts.yml']
+
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: gosearch-fts
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: gosearch-fts/go.mod
+          cache-dependency-path: gosearch-fts/go.sum
+      - run: go vet ./...
+      - run: go test ./...
