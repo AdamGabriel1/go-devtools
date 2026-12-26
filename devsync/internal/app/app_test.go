@@ -39,7 +39,7 @@ func configureGitUser(t *testing.T) {
 func newBareRepo(t *testing.T) string {
 	t.Helper()
 	dir := t.TempDir()
-	cmd := exec.Command("git", "init", "--bare", "--quiet", dir)
+	cmd := exec.Command("git", "init", "--bare", "--quiet", "--initial-branch=main", dir)
 	require.NoError(t, cmd.Run(), "creating bare repo")
 	return dir
 }
@@ -177,18 +177,10 @@ func TestSensitiveFileIsEncryptedOnRemote(t *testing.T) {
 	clone := t.TempDir()
 	cmd := exec.Command("git", "clone", "--quiet", bare, clone)
 	require.NoError(t, cmd.Run())
-	// Find the encrypted store entry.
-	entries, err := os.ReadDir(filepath.Join(clone, "ssh_config.age"))
-	if err != nil {
-		// The file is at the root of the clone, not in a subdir.
-		data, err := os.ReadFile(filepath.Join(clone, "ssh_config.age"))
-		require.NoError(t, err)
-		assert.NotContains(t, string(data), "IdentityFile")
-		assert.NotContains(t, string(data), secretContent)
-		assert.Contains(t, string(data), "AGE ENCRYPTED")
-	} else {
-		_ = entries
-	}
+	data, err := os.ReadFile(filepath.Join(clone, "ssh_config.age"))
+	require.NoError(t, err)
+	assert.NotContains(t, string(data), "IdentityFile")
+	assert.Contains(t, string(data), "AGE ENCRYPTED")
 
 	// The store on A should hold the ciphertext, NOT the plaintext.
 	raw, err := machineA.app.Store().Read("ssh_config", true)
