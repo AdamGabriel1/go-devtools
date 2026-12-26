@@ -14,17 +14,11 @@
 
 ## Installation
 
-### Homebrew (recommended on macOS/Linux)
-
-```bash
-brew tap AdamGabriel1/devsync
-brew install devsync
-```
-
 ### `go install`
 
 ```bash
-go install github.com/AdamGabriel1/devsync@latest
+git clone https://github.com/AdamGabriel1/go-devtools && cd go-devtools/devsync
+go install .
 ```
 
 The binary lands in `$GOBIN` (or `$GOPATH/bin`). Make sure that's on your `$PATH`.
@@ -36,8 +30,8 @@ Download the latest archive for your platform from the [releases page](https://g
 ### Build from source
 
 ```bash
-git clone https://github.com/AdamGabriel1/devsync.git
-cd devsync
+git clone https://github.com/AdamGabriel1/go-devtools
+cd go-devtools/devsync
 make build
 # binary is at ./bin/devsync
 ```

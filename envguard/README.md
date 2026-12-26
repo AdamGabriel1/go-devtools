@@ -31,21 +31,15 @@ repository, backups, or CI logs.
 ### `go install`
 
 ```bash
-go install github.com/AdamGabriel1/envguard/cmd/envguard@latest
-```
-
-### Homebrew (after tapping the project tap)
-
-```bash
-brew tap AdamGabriel1/envguard
-brew install envguard
+git clone https://github.com/AdamGabriel1/go-devtools && cd go-devtools/envguard
+go install ./cmd/envguard
 ```
 
 ### From source (any platform)
 
 ```bash
-git clone https://github.com/AdamGabriel1/envguard
-cd envguard
+git clone https://github.com/AdamGabriel1/go-devtools
+cd go-devtools/envguard
 make build      # outputs ./bin/envguard
 # or: make install  # installs into $GOPATH/bin
 ```

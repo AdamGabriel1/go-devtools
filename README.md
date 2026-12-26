@@ -1,29 +1,32 @@
 # go-devtools
 
-Ferramentas de linha de comando escritas em Go, para o dia a dia de desenvolvimento. Cada pasta é um projeto independente, com seu próprio `go.mod`, e o histórico de cada um foi preservado neste repositório.
+Ferramentas de linha de comando em Go para o dia a dia de desenvolvimento. Cada pasta é um projeto independente, com o histórico de commits preservado.
 
 ## Projetos
 
-| Pasta | O que faz |
-|---|---|
-| [`devsync`](./devsync) | Versiona e sincroniza dotfiles entre máquinas, com perfis, backup criptografado e resolução de conflitos |
-| [`dotlink`](./dotlink) | Gerenciador de dotfiles por links simbólicos, com plano de execução e proteção de arquivos reais |
-| [`envguard`](./envguard) | Gerencia arquivos `.env` criptografados por ambiente (`dev`, `staging`, `prod`), com [age](https://age-encryption.org) |
-| [`gerenciador-projetos-locais`](./gerenciador-projetos-locais) | Mostra o estado de todos os repositórios Git de uma pasta: alterações, commits não enviados e remotos ausentes |
-| [`logscope`](./logscope) | Leitor de logs para o terminal, com filtro por nível e regex, modo `tail -f` e exportação em JSON |
-| [`migrakit`](./migrakit) | Migrações de banco SQLite com arquivos `-- +up` / `-- +down`, checksum e transações |
+| Pasta | O que faz | Como rodar (dentro da pasta) |
+|---|---|---|
+| [`apiscope`](./apiscope) | Cliente de APIs REST no terminal, com histórico, coleções e exportação em CSV ou JSON | `go run ./cmd/apiscope` |
+| [`devsync`](./devsync) | Versiona e sincroniza dotfiles entre máquinas, com perfis e backup criptografado | `go build .`<br>`./devsync --help` |
+| [`dotlink`](./dotlink) | Gerencia dotfiles por links simbólicos, mostrando o plano antes de aplicar | `make build`<br>`./dotlink status` |
+| [`envguard`](./envguard) | Arquivos `.env` criptografados por ambiente, com age | `go build ./cmd/envguard` |
+| [`gerenciador-projetos-locais`](./gerenciador-projetos-locais) | Mostra o estado de todos os repositórios Git de uma pasta | `make build`<br>`./gpl -dir ~/projetos` |
+| [`gosearch-fts`](./gosearch-fts) | Indexa e busca texto local (SQLite FTS5), com ranking e modo watch | `go build -o gosearch ./cmd/gosearch`<br>`./gosearch index ~/notas` |
+| [`logscope`](./logscope) | Leitor de logs com filtro por nível e regex e modo `tail -f` | `make build`<br>`./logscope app.log` |
+| [`migrakit`](./migrakit) | Migrações de banco SQLite com checksum e transações | `make build` |
 
-## Como usar
+O README de cada pasta traz os detalhes de instalação, uso e testes.
 
-Entre na pasta do projeto e siga o README dele, que descreve a instalação e o uso.
-
-## Testes
+## Baixar só um projeto
 
 ```bash
-cd <projeto>
-go test ./...
+git clone --filter=blob:none --sparse https://github.com/AdamGabriel1/go-devtools
+cd go-devtools
+git sparse-checkout set apiscope
 ```
+
+Troque `apiscope` pela pasta que você quer.
 
 ## Licença
 
-Nem todos os projetos declaram licença. Veja o arquivo `LICENSE` de cada pasta, quando existir.
+MIT. Veja [LICENSE](LICENSE).
