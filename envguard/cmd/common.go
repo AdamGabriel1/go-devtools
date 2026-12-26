@@ -91,7 +91,7 @@ type UI struct {
 // NewUI builds a UI from the cobra flags.
 func NewUI(cmd *cobra.Command) *UI {
 	noColor := os.Getenv("NO_COLOR") != ""
-	// Flag também enxerga as persistentes antes de o cobra ler a linha de comando.
+	// Flag() inclui as flags persistentes mesmo antes do parse.
 	if f := cmd.Flag("no-color"); f != nil && f.Value.String() == "true" {
 		noColor = true
 	}
