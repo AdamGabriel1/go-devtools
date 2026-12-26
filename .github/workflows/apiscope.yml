@@ -1,0 +1,25 @@
+name: apiscope
+on:
+  push:
+    branches: [main]
+    paths: ['apiscope/**', '.github/workflows/apiscope.yml']
+  pull_request:
+    paths: ['apiscope/**', '.github/workflows/apiscope.yml']
+
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: apiscope
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: apiscope/go.mod
+          cache-dependency-path: apiscope/go.sum
+      - run: go vet ./...
+      - run: go test ./...
